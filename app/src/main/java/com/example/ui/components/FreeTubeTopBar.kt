@@ -1,12 +1,13 @@
 package com.example.ui.components
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
@@ -32,8 +33,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -61,30 +63,28 @@ fun FreeTubeTopBar(
             .padding(start = 14.dp, end = 10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        // Brand lockup: accent rounded play badge + bold Monotube wordmark
+        // Brand lockup: obsidian black Monotube prism emblem + bold wordmark
         Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.weight(1f)
         ) {
-            Box(
-                modifier = Modifier
-                    .width(32.dp)
-                    .height(22.dp)
-                    .clip(RoundedCornerShape(6.dp))
-                    .background(accent),
-                contentAlignment = Alignment.Center
+            Surface(
+                shape = RoundedCornerShape(8.dp),
+                color = Color(0xFF090A0C),
+                border = BorderStroke(
+                    1.dp,
+                    MaterialTheme.colorScheme.outline.copy(alpha = 0.75f)
+                ),
+                modifier = Modifier.size(30.dp)
             ) {
-                Canvas(modifier = Modifier.size(width = 10.dp, height = 11.dp)) {
-                    val path = Path().apply {
-                        moveTo(0f, 0f)
-                        lineTo(size.width, size.height / 2f)
-                        lineTo(0f, size.height)
-                        close()
-                    }
-                    drawPath(path = path, color = onAccent)
-                }
+                Image(
+                    painter = painterResource(id = R.drawable.monotube_black_logo_1797408432859),
+                    contentDescription = "Monotube logo",
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize()
+                )
             }
-            Spacer(modifier = Modifier.width(7.dp))
+            Spacer(modifier = Modifier.width(8.dp))
             Text(
                 text = "Monotube",
                 style = MaterialTheme.typography.titleLarge.copy(
