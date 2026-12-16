@@ -1,0 +1,6 @@
+{
+  "name": "Monotube",
+  "description": "Fast privacy-first video client for Android powered by direct PipePipe extraction, local subscriptions, folder groups, playlists, and SponsorBlock.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
